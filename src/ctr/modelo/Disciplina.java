@@ -8,8 +8,8 @@ public class Disciplina {
 	public Disciplina() {
 		
 		/*
-		 * nota[0] = Disciplina1.
-		 * nota[1] = Disciplina2.
+		 * nota[0] = Avaliacao1.
+		 * nota[1] = Avaliacao2.
 		 * nota[2] = Trabalho.
 		 * 
 		 */
