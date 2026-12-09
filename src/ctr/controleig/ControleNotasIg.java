@@ -6,6 +6,7 @@ import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
+import java.util.Optional;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -18,6 +19,9 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
+import ctr.modelo.Disciplina;
+import ctr.modelo.DisciplinaList;
+
 public class ControleNotasIg extends JFrame {
 
 	private static final long serialVersionUID = 1L;
@@ -25,16 +29,22 @@ public class ControleNotasIg extends JFrame {
 	private JTextField textNomeDisci;
 	private JTextArea textAvaliacoes;
 
+	private DisciplinaList disciplinaList;
 
 	/**
 	 * Janela principal.
 	 */
 	public ControleNotasIg() {
-		setTitle("Controle de Notas");
 		
+		setTitle("Controle de Notas");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setSize(507, 338);
 		setLocationRelativeTo(null);
+
+		//Inicialização da lista.
+		//Esse objeto é responsável por manipular a lista.
+		disciplinaList = new DisciplinaList();
+		
 		
 		paneGeral = new JPanel();
 		paneGeral.setBorder(new EmptyBorder(15, 15, 5, 15));
@@ -67,15 +77,15 @@ public class ControleNotasIg extends JFrame {
 		
 		JLabel lblNome = new JLabel("Nome:");
 		lblNome.setDisplayedMnemonic('N');
-		
-		//Associando o Label ao JTextArea
-		lblNome.setLabelFor(textNomeDisci);
-		
 		panelNorte.add(lblNome);
 		
 		textNomeDisci = new JTextField();
 		panelNorte.add(textNomeDisci);
 		textNomeDisci.setColumns(25);
+
+		//Associando o Label ao JTextArea
+		//Após a criação do textNomeDisci para não iniciar com null.
+		lblNome.setLabelFor(textNomeDisci);
 		
 		JPanel panelCentro = new JPanel();
 		panelCentro.setBorder(new EmptyBorder(0, 0, 15, 0));
@@ -92,15 +102,10 @@ public class ControleNotasIg extends JFrame {
 		//Desativado para facilitar a formatação exigida.
 		textAvaliacoes.setLineWrap(false);
 		
-		//O \n funciona aqui
-		textAvaliacoes.setText("Avaliação 1 = 6.0"
-				+ "\nAvaliação 2 = 7.5"
-				+ "\nAvaliação 3 = 10.0");
-		
 		scrollPaneNotas.setViewportView(textAvaliacoes);
 		
 		
-		//Ação dos botões.
+		//Área de Ação dos botões.
 		btnSalvar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				
@@ -112,7 +117,7 @@ public class ControleNotasIg extends JFrame {
 				//Será quebrado em múltiplas linhas.
 				String[] linhas = texto.split("\\R");
 				
-				Double[] notas = new Double[3];
+				double[] notas = new double[3];
 				
 				for (int i = 0; i < linhas.length; i++) {
 					
@@ -141,23 +146,52 @@ public class ControleNotasIg extends JFrame {
 					
 				}//Fim do for principal.
 				
-				System.out.println("Disciplinas: " + nomeDisci);
+				Disciplina disciplina = new Disciplina();
 				
-				for (int i = 0; i < notas.length; i++) {
+				disciplina.setNome(nomeDisci);
+				
+				//Os arrays apontam para a mesma referência.
+				disciplina.setNotas(notas);
+				
+				//Adiciona a disciplina na lista.
+				if (disciplinaList.adicionar(disciplina)) {
 					
-					System.out.println("Nota na posição: " + i + " = " + notas[i]);
-					
+					//Após adicionado limpa a lista.
+					limpaCampos();
 				}
-				
-				//Como solicitado.
-				limpaCampos();
 			}
 		});
 		
-		
-		
-		
-		
+		//Botão de pesquisar:
+		//Recupera um objeto Disciplina da coleção.
+		//E transforma as notas em texto para preencher o JTextArea.
+		btnPesquisar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				//Recupera o nome através do campo de texto.
+				String nomeDisci = textNomeDisci.getText().trim();
+				
+				Optional<Disciplina> resultado = disciplinaList.pesquisar(nomeDisci);
+				
+				//Verifica se está presente.
+				if (resultado.isPresent()) {
+
+					//Busca o objeto e exibe as notas.
+					Disciplina disciplina = resultado.get();
+					
+					exibirNotas(disciplina);
+					
+				} else {
+					
+					JOptionPane.showMessageDialog(
+							ControleNotasIg.this, 
+							"Disciplina não cadastrada", 
+							"Pesquisa por disciplina", 
+							JOptionPane.WARNING_MESSAGE);
+				}
+			}
+			
+		});
 		
 		setVisible(true);
 
@@ -172,5 +206,14 @@ public class ControleNotasIg extends JFrame {
 		textNomeDisci.requestFocusInWindow();
 	}
 	
+	private void exibirNotas(Disciplina disciplina) {
+
+		double[] notas = disciplina.getNotas();
+			
+		textAvaliacoes.setText(
+			String.format("Avaliação 1 = %.1f\n"
+			+ "Avaliação 2 = %.1f\n"
+			+ "Trabalho = %.1f", notas[0], notas[1], notas[2]));
+	}
 	
 }//class ControleNotasIg
