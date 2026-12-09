@@ -6,6 +6,14 @@ public class Disciplina {
 	private double[] notas;
 	
 	public Disciplina() {
+		
+		/*
+		 * nota[0] = Disciplina1.
+		 * nota[1] = Disciplina2.
+		 * nota[2] = Trabalho.
+		 * 
+		 */
+		
 		notas = new double[3];
 	}
 
@@ -21,6 +29,7 @@ public class Disciplina {
 		return notas;
 	}
 
+	//Será necessário validação no futuro.
 	public void setNotas(double[] notas) {
 		this.notas = notas;
 	}

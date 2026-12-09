@@ -9,9 +9,9 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
@@ -20,6 +20,7 @@ public class ControleNotasIg extends JFrame {
 	private static final long serialVersionUID = 1L;
 	private JPanel paneGeral;
 	private JTextField textNome;
+	private JTextArea textAvaliacoes;
 
 
 	/**
@@ -50,9 +51,9 @@ public class ControleNotasIg extends JFrame {
 		btnPesquisar.setMnemonic(KeyEvent.VK_P);
 		panelSul.add(btnPesquisar);
 		
-		JButton btnGravar = new JButton("Gráfico...");
-		btnGravar.setMnemonic(KeyEvent.VK_G);
-		panelSul.add(btnGravar);
+		JButton btnGrafico = new JButton("Gráfico...");
+		btnGrafico.setMnemonic(KeyEvent.VK_G);
+		panelSul.add(btnGrafico);
 		
 		JPanel panelNorte = new JPanel();
 		FlowLayout flowLayout = (FlowLayout) panelNorte.getLayout();
@@ -64,6 +65,10 @@ public class ControleNotasIg extends JFrame {
 		
 		JLabel lblNome = new JLabel("Nome:");
 		lblNome.setDisplayedMnemonic('N');
+		
+		//Associando o Label ao JTextArea
+		lblNome.setLabelFor(lblNome);
+		
 		panelNorte.add(lblNome);
 		
 		textNome = new JTextField();
@@ -80,8 +85,17 @@ public class ControleNotasIg extends JFrame {
 		
 		scrollPaneNotas.setBorder(BorderFactory.createTitledBorder("Avaliações"));
 		
-		JList listNotas = new JList();
-		scrollPaneNotas.setViewportView(listNotas);
+		textAvaliacoes = new JTextArea();
+		
+		//Desativado para facilitar a formatação exigida.
+		textAvaliacoes.setLineWrap(false);
+		
+		//O \n funciona aqui
+		textAvaliacoes.setText("Avaliação 1 = 6.0"
+				+ "\nAvaliação 2 = 7.5"
+				+ "\nAvaliação 3 = 10.0");
+		
+		scrollPaneNotas.setViewportView(textAvaliacoes);
 		
 		setVisible(true);
 
