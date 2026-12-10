@@ -33,6 +33,8 @@ public class DisciplinaList implements Lista {
 			
 			//Faz a atualização da disciplina encontrada com as notas para a atualização.
 			disciplinaEncontrada.setNotas(disciplina.getNotas());
+		
+			return true;
 		}
 		
 		return false;
@@ -41,7 +43,7 @@ public class DisciplinaList implements Lista {
 	@Override
 	public Optional<Disciplina> pesquisar(Disciplina disciplina) {
 		
-		return pesquisar(disciplina);
+		return pesquisar(disciplina.getNome());
 	}
 
 	@Override
