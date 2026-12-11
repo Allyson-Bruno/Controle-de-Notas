@@ -37,6 +37,7 @@ public class GraficoIg extends JDialog {
 		setSize(500, 400);
 		setLocationRelativeTo(null);
 		setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+		setResizable(false);
 		
 		panelGrafico = new GraficoPanel();
 
@@ -89,12 +90,11 @@ public class GraficoIg extends JDialog {
 			
 			g.setColor(Color.BLACK);
 			
-			//Linha da Vertical.
-			g.drawLine(xInicial, yInicial, xFinal, yFinal);
+			//Linha da Vertical: Mantém o x.
+			g.drawLine(xInicial, yInicial, xInicial, yFinal);
 			
-			//Linha horizontal.
-			g.drawLine(xInicial, yInicial, xFinal, yFinal);
-		
+			//Linha horizontal: Mantém o Y.
+			g.drawLine(xInicial, yInicial, xFinal, yInicial);
 		}
 		
 		private void desenharEscalaY(Graphics g) {
@@ -139,6 +139,8 @@ public class GraficoIg extends JDialog {
 		}
 		
 		private void desenharLegendas(Graphics g) {
+			
+			g.setColor(Color.BLACK);
 			
 			String[] avaliacoes = {
 				
